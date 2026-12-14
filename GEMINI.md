@@ -30,22 +30,26 @@ LMStrix is a Python toolkit for managing and testing LM Studio models with autom
 ### 2.1. Key Components
 
 1. **API Layer** (`src/lmstrix/api/`)
+
    - `client.py`: Async client for LM Studio server API with retry logic
    - `exceptions.py`: Custom exception hierarchy for better error handling
 
-2. **Core Engine** (`src/lmstrix/core/`)
+1. **Core Engine** (`src/lmstrix/core/`)
+
    - `context_tester.py`: Binary search algorithm to find optimal context window size
    - `inference.py`: Two-phase prompt templating system (structure + content)
    - `models.py`: Model registry with persistence for tracking tested context limits
    - `scanner.py`: Discovers and catalogs available LM Studio models
    - `prompts.py`: Prompt resolution and template management
 
-3. **Loaders** (`src/lmstrix/loaders/`)
+1. **Loaders** (`src/lmstrix/loaders/`)
+
    - `model_loader.py`: Manages model registry persistence (JSON)
    - `prompt_loader.py`: Loads prompt templates from TOML files
    - `context_loader.py`: Loads context data from text files
 
-4. **CLI** (`src/lmstrix/cli/`)
+1. **CLI** (`src/lmstrix/cli/`)
+
    - `main.py`: Fire-based CLI with commands: `scan`, `list`, `optimize`, `infer`
    - Uses Rich for beautiful terminal output
 
@@ -145,7 +149,7 @@ LMStrix is a Python toolkit for managing and testing LM Studio models with autom
 - Use f-strings and structural pattern matching where appropriate
 - Write modern code with `pathlib`
 - ALWAYS add "verbose" mode loguru-based logging & debug-log
-- Use `uv add` 
+- Use `uv add`
 - Use `uv pip install` instead of `pip install`
 - Prefix Python CLI tools with `python -m` (e.g., `python -m pytest`)
 
@@ -221,7 +225,7 @@ When I say "/plan [requirement]", you must:
 - Assess complexity and dependencies
 - Identify potential challenges
 
-3. **RESEARCH** additional material: 
+3. **RESEARCH** additional material:
 
 - Repeatedly call the `perplexity_ask` and request up-to-date information or additional remote context
 - Repeatedly call the `context7` tool and request up-to-date software package documentation
@@ -239,12 +243,12 @@ When I say "/plan [requirement]", you must:
 5. **DELIVER** to `PLAN.md`:
 
 - Write a comprehensive, detailed plan with:
- - Project overview and objectives
- - Technical architecture decisions
- - Phase-by-phase breakdown
- - Specific implementation steps
- - Testing and validation criteria
- - Future considerations
+- Project overview and objectives
+- Technical architecture decisions
+- Phase-by-phase breakdown
+- Specific implementation steps
+- Testing and validation criteria
+- Future considerations
 - Simultaneously create/update `TODO.md` with the flat itemized `- [ ]` representation
 
 **Plan Optimization Techniques:**
@@ -258,26 +262,26 @@ When I say "/plan [requirement]", you must:
 ### 10.2. `/report` Command
 
 1. Read all `./TODO.md` and `./PLAN.md` files
-2. Analyze recent changes
-3. Document all changes in `./CHANGELOG.md`
-4. Remove completed items from `./TODO.md` and `./PLAN.md`
-5. Ensure `./PLAN.md` contains detailed, clear plans with specifics
-6. Ensure `./TODO.md` is a flat simplified itemized representation
+1. Analyze recent changes
+1. Document all changes in `./CHANGELOG.md`
+1. Remove completed items from `./TODO.md` and `./PLAN.md`
+1. Ensure `./PLAN.md` contains detailed, clear plans with specifics
+1. Ensure `./TODO.md` is a flat simplified itemized representation
 
 ### 10.3. `/work` Command
 
 1. Read all `./TODO.md` and `./PLAN.md` files and reflect
-2. Write down the immediate items in this iteration into `./WORK.md`
-3. Work on these items
-4. Think, contemplate, research, reflect, refine, revise
-5. Be careful, curious, vigilant, energetic
-6. Verify your changes and think aloud
-7. Consult, research, reflect
-8. Periodically remove completed items from `./WORK.md`
-9. Tick off completed items from `./TODO.md` and `./PLAN.md`
-10. Update `./WORK.md` with improvement tasks
-11. Execute `/report`
-12. Continue to the next item
+1. Write down the immediate items in this iteration into `./WORK.md`
+1. Work on these items
+1. Think, contemplate, research, reflect, refine, revise
+1. Be careful, curious, vigilant, energetic
+1. Verify your changes and think aloud
+1. Consult, research, reflect
+1. Periodically remove completed items from `./WORK.md`
+1. Tick off completed items from `./TODO.md` and `./PLAN.md`
+1. Update `./WORK.md` with improvement tasks
+1. Execute `/report`
+1. Continue to the next item
 
 ## 11. Additional Guidelines
 

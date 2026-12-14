@@ -33,26 +33,31 @@ tests/
 ## Running Tests
 
 ### Install Test Dependencies
+
 ```bash
 pip install pytest pytest-asyncio pytest-cov pytest-mock
 ```
 
 ### Run All Tests
+
 ```bash
 pytest
 ```
 
 ### Run Specific Test File
+
 ```bash
 pytest tests/test_api/test_exceptions.py
 ```
 
 ### Run with Coverage
+
 ```bash
 pytest --cov=src/lmstrix --cov-report=html
 ```
 
 ### Run Only Unit Tests
+
 ```bash
 pytest -m "not integration"
 ```
@@ -60,14 +65,17 @@ pytest -m "not integration"
 ## Key Test Features
 
 ### 1. Comprehensive Mocking
+
 - All external dependencies (LM Studio API, file system) are mocked
 - Tests run independently without requiring LM Studio installation
 
 ### 2. Async Test Support
+
 - Uses pytest-asyncio for testing async methods
 - Proper async fixtures and test decorators
 
 ### 3. Fixture Organization
+
 - Common fixtures in conftest.py
 - Mock data for models, prompts, and contexts
 - Temporary directories for file operations
@@ -75,17 +83,20 @@ pytest -m "not integration"
 ### 4. Test Categories
 
 #### Unit Tests
+
 - Test individual classes and functions in isolation
 - Mock all external dependencies
 - Fast execution
 - High code coverage
 
 #### Integration Tests
+
 - Test interaction between modules
 - Mock only external services (LM Studio API)
 - Verify end-to-end workflows
 
 #### End-to-End Tests (Planned)
+
 - Test complete user scenarios
 - May require actual LM Studio instance
 - Focus on context optimization workflow
@@ -101,6 +112,7 @@ pytest -m "not integration"
 ## Test Examples
 
 ### Testing Context Optimization
+
 ```python
 @pytest.mark.asyncio
 async def test_find_optimal_context_simple(mock_client, mock_llm):
@@ -125,6 +137,7 @@ async def test_find_optimal_context_simple(mock_client, mock_llm):
 ```
 
 ### Testing Model Registry
+
 ```python
 def test_registry_save_and_load(tmp_path, sample_model_data):
     """Test saving and loading models."""
@@ -145,14 +158,14 @@ def test_registry_save_and_load(tmp_path, sample_model_data):
 The test suite is designed to run in CI/CD pipelines:
 
 1. No external dependencies required
-2. All tests use mocking
-3. Deterministic results
-4. Fast execution (<1 minute)
+1. All tests use mocking
+1. Deterministic results
+1. Fast execution (\<1 minute)
 
 ## Future Enhancements
 
 1. Add performance benchmarks
-2. Add mutation testing
-3. Create test data generators
-4. Add property-based tests for complex algorithms
-5. Integration with actual LM Studio test instance
+1. Add mutation testing
+1. Create test data generators
+1. Add property-based tests for complex algorithms
+1. Integration with actual LM Studio test instance

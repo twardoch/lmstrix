@@ -5,18 +5,21 @@
 _**User**_
 
 For the code present, we get this error:
+
 ```
 Use 'cd ... || exit' or 'cd ... || return' in case cd fails.
 ```
+
 How can I resolve this? If you propose a fix, please make it concise.
 
----
+______________________________________________________________________
 
 _**Assistant**_
 
 <think><details><summary>Thought Process</summary>The user is getting a shellcheck error about the `cd` command on line 2 of the cleanup.sh file. The error message suggests using `cd ... || exit` or `cd ... || return` in case cd fails.
 
 Looking at the file, line 2 is:
+
 ```bash
 cd "$(dirname "$0")"
 ```
@@ -26,17 +29,18 @@ This is a common shellcheck warning because if the `cd` command fails, the scrip
 The fix is simple - I need to add error handling to the cd command. Since this is a bash script (not a function), I should use `|| exit` rather than `|| return`.
 
 The fix would be:
+
 ```bash
 cd "$(dirname "$0")" || exit
 ```
 
 This will make the script exit if the cd command fails for any reason.</details></think>
 
----
+______________________________________________________________________
 
 The error is a shellcheck warning about the `cd` command potentially failing. Here's the fix:
 
----
+______________________________________________________________________
 
 <details><summary>Edit file: cleanup.sh</summary>
 
@@ -56,15 +60,14 @@ Lines added: 1, lines removed: 1
 
 </details>
 
----
+______________________________________________________________________
 
 <think><details><summary>Thought Process</summary>That's a simple and concise fix. By adding `|| exit` to the cd command, the script will now exit immediately if the cd command fails for any reason (e.g., if the directory doesn't exist or there are permission issues). This prevents the script from continuing to run in the wrong directory, which could cause unexpected behavior.
 
 The fix follows the shellcheck recommendation and makes the script more robust by handling the potential failure case of the cd command.</details></think>
 
----
+______________________________________________________________________
 
 The fix adds `|| exit` to the `cd` command. This ensures the script exits immediately if changing directories fails, preventing it from running commands in the wrong location.
 
----
-
+______________________________________________________________________

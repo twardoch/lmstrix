@@ -7,14 +7,10 @@ name = "lmstrix"
 description = "A toolkit for managing and testing LM Studio models with automatic context limit discovery"
 readme = "README.md"
 requires-python = ">=3.11"
-license = {file = "LICENSE"}
+license = { file = "LICENSE" }
 license-files = ["LICENSE"]
-authors = [
-  { name = "Adam Twardoch", email = "adam+github@twardoch.com" },
-]
-maintainers = [
-  { name = "Adam Twardoch", email = "adam+github@twardoch.com" },
-]
+authors = [{ name = "Adam Twardoch", email = "adam+github@twardoch.com" }]
+maintainers = [{ name = "Adam Twardoch", email = "adam+github@twardoch.com" }]
 keywords = [
   "ai",
   "cli",
@@ -144,26 +140,12 @@ extra-dependencies = [
 
 [tool.hatch.envs.lint]
 detached = true
-dependencies = [
-  "black>=23.0",
-  "ruff>=0.1.0",
-  "mypy>=1.0",
-]
+dependencies = ["black>=23.0", "ruff>=0.1.0", "mypy>=1.0"]
 
 [tool.hatch.envs.lint.scripts]
-style = [
-  "ruff check {args:.}",
-  "black --check --diff {args:.}",
-]
-fmt = [
-  "black {args:.}",
-  "ruff check --fix {args:.}",
-  "style",
-]
-all = [
-  "style",
-  "typing",
-]
+style = ["ruff check {args:.}", "black --check --diff {args:.}"]
+fmt = ["black {args:.}", "ruff check --fix {args:.}", "style"]
+all = ["style", "typing"]
 typing = "mypy --install-types --non-interactive {args:src/lmstrix tests}"
 
 [tool.hatch.envs.docs]
@@ -246,8 +228,8 @@ ignore = [
   "PLR0912", # too many branches
   "PLR0915", # too many statements
   # Exception handling patterns that may be intentional
-  "TRY003",  # long messages outside exception class
-  "TRY301",  # abstract raise to inner function
+  "TRY003", # long messages outside exception class
+  "TRY301", # abstract raise to inner function
   # Project convention: `# this_file:` path comments are falsely flagged
   "ERA001",
   # Broad exception catching is intentional throughout for LM Studio resilience
@@ -326,12 +308,7 @@ disallow_untyped_defs = false
 disallow_incomplete_defs = false
 
 [[tool.mypy.overrides]]
-module = [
-  "fire",
-  "tiktoken",
-  "toml",
-  "lmstudio",
-]
+module = ["fire", "tiktoken", "toml", "lmstudio"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
@@ -363,11 +340,7 @@ markers = [
 [tool.coverage.run]
 branch = true
 source = ["src/lmstrix"]
-omit = [
-  "*/tests/*",
-  "*/__init__.py",
-  "*/conftest.py",
-]
+omit = ["*/tests/*", "*/__init__.py", "*/conftest.py"]
 
 [tool.coverage.report]
 precision = 2

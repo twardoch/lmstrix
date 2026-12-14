@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+
 - **`--dry-run` flag for `lmstrix test`**: resolves which models would be tested and prints a summary without connecting to LM Studio or running any inference.
 - **Model Registry Schema docs** (`src_docs/md/model-registry-schema.md`): complete reference for every field in `lmstrix.json`, with a JSON example and field-population table.
 - **Troubleshooting guide** (`src_docs/md/troubleshooting.md`): covers connection refused, model-not-found, 503 errors, context test failures, tiktoken approximation warnings, registry management, and CLI setup errors.
@@ -18,12 +19,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Capability reporting in `lmstrix list`, `lmstrix list --show json`, Markdown reports, and `lmstrix about`.
 
 ### Changed
+
 - **Dual-prompt context strategy documented** in `context_tester.py` and `inference.py`: explains why two independent verification prompts (word-to-digit + trivial arithmetic) with OR logic reduce false negatives near the KV-cache limit.
 - **Context-limit detection tiers documented** in `scanner.py`: Tier 1 (LM Studio SDK, requires model loaded) vs Tier 2 (filename heuristics used during fast scan).
 - **tiktoken approximation documented** in `prompts.py` and `context_loader.py`: `cl100k_base` encoding is used as a universal approximation (±5–15% vs model-specific tokenisers); 4 chars/token fallback for non-text content.
 - `src_docs/mkdocs.yml`: fixed `site_url`/`repo_url`/`magiclink` from placeholder `your-organization` to `twardoch`.
 
 ### Fixed
+
 - **Full test suite now green (112 passed, 0 failed)** and self-contained via `uvx hatch test`:
   - Added `toml` and `pytest-timeout` to the `dev` extra and the Hatch `default` env, and configured a `[tool.hatch.envs.hatch-test]` environment with `pytest-asyncio`, `pytest-cov`, `pytest-mock`, `pytest-timeout`, and `toml` so `uvx hatch test` runs without ad-hoc `--with` flags.
   - `Model.__init__` now accepts the persisted `id` field as an alias for `model_id` (round-trips `to_dict()` output) and normalises `path` to a `Path`; required fields raise a clear `TypeError` when missing. `to_dict()` serialises `path` back to a string. `update_model_by_id` and `describer` compare paths as strings.
@@ -49,6 +52,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.0.66] - 2025-08-05
 
 ### Fixed
+
 - **Issue #302**: Inference Output Mismatch Investigation - Major Progress
   - Added comprehensive diagnostic logging for all inference parameters
   - Updated default temperature from 0.7 to 0.8 to match LM Studio GUI defaults
@@ -58,12 +62,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Created diagnostic tools: `debug_inference.py`, `debug_test_logic.py`, `get_out_ctx.py`
 
 ### Enhanced
+
 - **Table Display Improvements**
   - All Rich tables now use full console width (9 tables updated)
   - Removed fixed width parameters for better terminal utilization
   - Improved response preview formatting with better truncation and cleanup
 
 ### Added
+
 - **Diagnostic and Debug Tools**
   - `debug_inference.py`: Tool for debugging inference parameter differences
   - `debug_test_logic.py`: Tool for testing context logic
@@ -71,6 +77,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `test_model_out_ctx.py`: Testing script for model context handling
 
 ### Testing
+
 - **Test Suite Stability Improvements**
   - Fixed all critical AttributeError issues in test suite
   - Resolved Model.validate_integrity() method errors
@@ -78,6 +85,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Improved ModelScanner.sync_with_registry() reliability
 
 ### Added
+
 - **Compact Output for Test Command** ✅ COMPLETED
   - Added live-updating rich table display for non-verbose test output
   - Shows model ID, context size, and test status in a clean format
@@ -113,6 +121,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Implemented separation of concerns with thin CLI wrapper in `__main__.py`
 
 ### Changed
+
 - Default temperature changed from 0.7 to 0.8 to match LM Studio GUI defaults
 - Default `out_ctx` now falls back to the model's `ctx_out − 1` when callers leave it as `-1`. This avoids LM Studio SDK hangs triggered by unlimited generations.
 - Refactored CLI architecture - moved all business logic from `__main__.py` to `api/main.py`
@@ -120,6 +129,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Modified test imports to use new module structure
 
 ### Fixed
+
 - **Issue #303**: Fixed loguru output interference with model responses
   - Removed loguru formatting of config dictionaries and raw model responses
   - Changed problematic log messages in `api/client.py` lines 265 and 267 to simple status messages
@@ -129,6 +139,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated `pyproject.toml` entry point from `lmstrix.cli.main:main` to `lmstrix.__main__:main`
 
 ### Removed
+
 - Removed `src/lmstrix/cli` directory (merged functionality into `__main__.py`)
 
 ## [1.0.59] - 2025-07-31
@@ -136,22 +147,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Major Improvements & Bug Fixes
 
 #### Issues 201-204 (Completed)
+
 - **Issue 201**: Enhanced model persistence - models now stay loaded between inference calls when no explicit context is specified
-- **Issue 202**: Beautiful enhanced logging with emojis, model info, config details, and prompt statistics  
+- **Issue 202**: Beautiful enhanced logging with emojis, model info, config details, and prompt statistics
 - **Issue 203**: Fixed model lookup to find by both path and ID without changing JSON structure
 - **Issue 204**: Added comprehensive verbose stats logging including time to first token, predicted tokens, tokens/second, and total inference time
 
 #### Model Registry Improvements
+
 - Fixed smart model lookup that works with both model paths and IDs
 - Preserved original JSON structure keyed by path
 - No data duplication - registry size maintained
 - Backward compatible with existing path-based lookups
 
 #### Enhanced Logging & Statistics
+
 - Beautiful formatted logging with visual separators and emojis
 - Complete inference statistics display including:
   - ⚡ Time to first token
-  - ⏱️ Total inference time  
+  - ⏱️ Total inference time
   - 🔢 Predicted tokens
   - 📝 Prompt tokens
   - 🎯 Total tokens
@@ -162,15 +176,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **Context Parameter Percentage Support**
+
   - `--out_ctx` parameter now supports percentage notation (e.g., "80%")
   - Created `utils/context_parser.py` for parsing context parameters
   - Percentage calculated from model's tested or declared maximum context
 
 - **Improved CLI Output**
+
   - Non-verbose mode for `infer` command now shows only model response
   - Removed extra formatting and status information in quiet mode
 
 - **Prompt File Support with TOML (Issue #104)**
+
   - Added `--file_prompt` parameter to load prompts from TOML files
   - Added `--dict` parameter for passing key=value pairs for placeholder resolution
   - When using `--file_prompt`, the prompt parameter refers to the prompt name in the TOML file
@@ -179,6 +196,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Includes comprehensive example prompt file with various use cases
 
 - **Enhanced Infer Context Control (Issue #103)**
+
   - Added `--in_ctx` parameter to control model loading context size
   - Added `--out_ctx` parameter to replace deprecated `--max_tokens`
   - Supports `--in_ctx 0` to load model without context specification
@@ -187,12 +205,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Smart unloading: only unloads models that were explicitly loaded with `--in_ctx`
 
 - **Smart Model Loading**
+
   - Added model state detection to check if models are already loaded
   - Reuses existing loaded models when no explicit context specified
   - Added `--force-reload` flag to force model reload even if already loaded
   - Shows clear status messages about model reuse vs reload
 
 - **Model State Persistence (Issue #201)**
+
   - Models now stay loaded between `infer` calls when `--in_ctx` is not specified
   - Added StateManager to track last-used model across sessions
   - Model ID parameter (`-m`) is now optional - uses last-used model when omitted
@@ -200,6 +220,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Created `examples/cli/model_state_demo.sh` demonstrating the feature
 
 - **Context Validation**
+
   - Validates requested context against model's declared and tested limits
   - Warns when context exceeds safe limits
   - Suggests optimal context values
@@ -230,6 +251,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **Enhanced CLI Features**
+
   - Added `--sort` option to `lmstrix test --all` command with same sort options as list (id, ctx, dtx, size, etc.)
   - Added `--ctx` option to `lmstrix test --all` for testing all untested models at a specific context size
   - Added `--show` option to `lmstrix list` with three output formats:
@@ -239,6 +261,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - All `--show` formats respect the `--sort` option for flexible output
 
 - **CLI Improvements**
+
   - Modified `--ctx` to work with `--all` flag for batch testing at specific context sizes
   - `test --all --ctx` filters models based on context limits and safety checks
   - Added proper status updates and persistence when using `--ctx` for single model tests
@@ -256,6 +279,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **Context Size Safety Validation**
+
   - Added validation to prevent testing at or above `last_known_bad_context`
   - CLI `--ctx` parameter now checks against `last_known_bad_context` and limits to 90% of last bad
   - Automatic testing algorithms now respect `last_known_bad_context` during iterations
@@ -263,6 +287,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Prevents system crashes by avoiding previously failed context sizes
 
 - **Enhanced Context Testing Strategy (Issue #201)**
+
   - Added `--threshold` parameter to test command (default: 102,400 tokens)
   - Prevents system crashes by limiting initial test size
   - New incremental testing algorithm: test at 1024, then threshold, then increment by 10,240
@@ -271,6 +296,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Rich table output showing test results with efficiency percentages
 
 - **Smart Context Testing with Progress Saving**
+
   - Context tests now start with small context (32) to verify model loads
   - Added fields to track last known good/bad context sizes
   - Tests can resume from previous state if interrupted
@@ -280,10 +306,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - **Terminology Improvements**
+
   - Changed "Loaded X models" to "Read X models" to avoid confusion with LM Studio's model loading
   - Replaced generic "Check logs for details" with specific error messages
 
 - **Context Testing Stability**
+
   - Added delays between model load/unload operations to prevent rapid cycling
   - Fixed connection reset issues caused by too-rapid operations
   - Enhanced binary search logging to show progress clearly
@@ -300,6 +328,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **GitHub Pages Documentation Site**
+
   - Created comprehensive documentation site structure under `docs/`
   - Added Jekyll configuration with custom theme and navigation
   - Created documentation pages: installation, usage, API reference, how-it-works
@@ -307,6 +336,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Added responsive design and syntax highlighting
 
 - **Example Improvements**
+
   - Added example output logging to `examples.log.txt` and `examples.err.txt`
   - Enhanced error handling in example scripts
   - Added more detailed comments in Python examples
@@ -314,11 +344,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - **Client Compatibility**
+
   - Fixed attribute access issues in `api/client.py` for embedding models
   - Added proper handling for different model types (LLMs vs Embeddings)
   - Improved error messages for unsupported model types
 
 - **Context Testing Robustness**
+
   - Enhanced context size detection with better error handling
   - Improved inference validation logic
   - Added fallback mechanisms for edge cases
@@ -326,11 +358,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **CLI Enhancements**
+
   - Improved output formatting for model listings
   - Better progress indicators during testing
   - More informative error messages
 
 - **Documentation Updates**
+
   - Updated README with clearer examples
   - Enhanced API documentation with more details
   - Added troubleshooting section
@@ -341,7 +375,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Implemented comprehensive `test_binary_search_logic` test function with edge cases:
   - Model that works at all sizes
-  - Model that never works  
+  - Model that never works
   - Model that loads but never passes inference
   - Model that works up to a specific context size
   - Model that never loads
@@ -384,11 +418,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **System Path and Data Storage**
+
   - Implemented robust detection of the LM Studio data directory by reading the `$HOME/.lmstudio-home-pointer` file.
   - All application data, including the model registry, is now stored in a clean, standardized `lmstrix.json` file directly within the located LM Studio data directory.
   - All test logs are stored in a `context_tests` subdirectory within a new `lmstrix` folder in the LM Studio data directory.
 
 - **CLI and API Enhancements**
+
   - **CLI (`cli/main.py`)**: All commands (`scan`, `list`, `test`, `infer`) have been updated to use the new, refactored core logic, providing a seamless user experience.
   - **Public API (`__init__.py`)**: The high-level `LMStrix` class has been simplified to provide a clean, modern, and programmatic interface to the library's `lmstudio`-native functionality.
 

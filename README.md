@@ -51,10 +51,10 @@ lmstrix infer "llama-3.2-3b-instruct" --prompt "Explain quantum entanglement" --
 Testing all possible context sizes would take hours. Binary search cuts that down to logarithmic time.
 
 1. Start with the model's stated maximum (e.g. 131072 tokens).
-2. Try loading the model at that size and running two simple inference checks: "Write 'ninety-six' as a number" and "2+3=".
-3. If it succeeds, record that size as the working maximum.
-4. If it fails (OOM, crash, timeout, zero tokens returned), halve the search space.
-5. Repeat until the boundary is found within a small tolerance.
+1. Try loading the model at that size and running two simple inference checks: "Write 'ninety-six' as a number" and "2+3=".
+1. If it succeeds, record that size as the working maximum.
+1. If it fails (OOM, crash, timeout, zero tokens returned), halve the search space.
+1. Repeat until the boundary is found within a small tolerance.
 
 The test uses dual prompts because a single "say hello" prompt can succeed even when the model is misconfigured — it is too short to stress the context allocation. The two prompts require the model to produce specific, verifiable output.
 

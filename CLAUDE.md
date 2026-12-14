@@ -29,50 +29,54 @@ LMStrix is a Python toolkit for managing and testing LM Studio models with autom
 
 ### 2.1. Key Components
 
-1.  **API Layer** (`src/lmstrix/api/`)
-    -   `client.py`: Async client for LM Studio server API with retry logic using `tenacity`.
-    -   `exceptions.py`: Custom exception hierarchy for better error handling.
+1. **API Layer** (`src/lmstrix/api/`)
 
-2.  **Core Engine** (`src/lmstrix/core/`)
-    -   `context_tester.py`: Binary search algorithm to find optimal context window size, with `rich` progress bar integration.
-    -   `inference.py`: Handles the inference process, including prompt building.
-    -   `models.py`: Model registry with persistence for tracking tested context limits.
-    -   `scanner.py`: Discovers and catalogs available LM Studio models.
-    -   `prompts.py`: Prompt resolution and template management.
-    -   `context.py`: Manages context, including prompt templates and token counting using `tiktoken`.
+   - `client.py`: Async client for LM Studio server API with retry logic using `tenacity`.
+   - `exceptions.py`: Custom exception hierarchy for better error handling.
 
-3.  **Loaders** (`src/lmstrix/loaders/`)
-    -   `model_loader.py`: Manages model registry persistence (JSON).
-    -   `prompt_loader.py`: Loads prompt templates from TOML files.
-    -   `context_loader.py`: Loads context data from text files.
+1. **Core Engine** (`src/lmstrix/core/`)
 
-4.  **CLI** (`src/lmstrix/cli/`)
-    -   `main.py`: `fire`-based CLI with commands: `scan`, `list`, `test`, `infer`.
-    -   Uses `rich` for beautiful terminal output.
+   - `context_tester.py`: Binary search algorithm to find optimal context window size, with `rich` progress bar integration.
+   - `inference.py`: Handles the inference process, including prompt building.
+   - `models.py`: Model registry with persistence for tracking tested context limits.
+   - `scanner.py`: Discovers and catalogs available LM Studio models.
+   - `prompts.py`: Prompt resolution and template management.
+   - `context.py`: Manages context, including prompt templates and token counting using `tiktoken`.
+
+1. **Loaders** (`src/lmstrix/loaders/`)
+
+   - `model_loader.py`: Manages model registry persistence (JSON).
+   - `prompt_loader.py`: Loads prompt templates from TOML files.
+   - `context_loader.py`: Loads context data from text files.
+
+1. **CLI** (`src/lmstrix/cli/`)
+
+   - `main.py`: `fire`-based CLI with commands: `scan`, `list`, `test`, `infer`.
+   - Uses `rich` for beautiful terminal output.
 
 ### 2.2. Critical Design Patterns
 
--   **Async-First**: All API operations use `async/await` for high performance.
--   **Retry Logic**: Uses `tenacity` for automatic retries with exponential backoff.
--   **Model Registry**: Persists discovered models and their tested limits to JSON.
--   **Two-Phase Prompts**: Separates prompt template structure from runtime context.
--   **Binary Search**: Efficiently finds maximum context window through targeted testing.
--   **Dual-Prompt Verification**: Context testing uses two independent prompts (word-to-digit + arithmetic) with OR logic to reduce false negatives near the KV-cache limit. See `context_tester.py` and `inference.py` for the detailed rationale comments.
--   **Two-Tier Context Detection**: `scanner.py` uses filename heuristics during fast scan (Tier 2); the LM Studio SDK exposes exact limits but requires loading the model (Tier 1, used by `lmstrix test`).
--   **tiktoken Approximation**: Token counting uses `cl100k_base` as a universal proxy (±5–15% vs model-specific tokenisers). See `prompts.py` and `context_loader.py`.
+- **Async-First**: All API operations use `async/await` for high performance.
+- **Retry Logic**: Uses `tenacity` for automatic retries with exponential backoff.
+- **Model Registry**: Persists discovered models and their tested limits to JSON.
+- **Two-Phase Prompts**: Separates prompt template structure from runtime context.
+- **Binary Search**: Efficiently finds maximum context window through targeted testing.
+- **Dual-Prompt Verification**: Context testing uses two independent prompts (word-to-digit + arithmetic) with OR logic to reduce false negatives near the KV-cache limit. See `context_tester.py` and `inference.py` for the detailed rationale comments.
+- **Two-Tier Context Detection**: `scanner.py` uses filename heuristics during fast scan (Tier 2); the LM Studio SDK exposes exact limits but requires loading the model (Tier 1, used by `lmstrix test`).
+- **tiktoken Approximation**: Token counting uses `cl100k_base` as a universal proxy (±5–15% vs model-specific tokenisers). See `prompts.py` and `context_loader.py`.
 
 ### 2.3. CLI Commands
 
-| Command | Description |
-|---|---|
-| `lmstrix scan` | Discover models and update registry |
-| `lmstrix list` | Show registry; `--show json/md/id/path` |
-| `lmstrix test [--model-id ID] [--all] [--dry-run]` | Find max context via binary search |
-| `lmstrix infer PROMPT` | Run inference on a model |
-| `lmstrix desc` | Generate descriptions and keyword tags |
-| `lmstrix save` | Write tested limits to LM Studio config files |
-| `lmstrix doctor` | Check registry health |
-| `lmstrix about` | Show registry statistics |
+| Command                                            | Description                                   |
+| -------------------------------------------------- | --------------------------------------------- |
+| `lmstrix scan`                                     | Discover models and update registry           |
+| `lmstrix list`                                     | Show registry; `--show json/md/id/path`       |
+| `lmstrix test [--model-id ID] [--all] [--dry-run]` | Find max context via binary search            |
+| `lmstrix infer PROMPT`                             | Run inference on a model                      |
+| `lmstrix desc`                                     | Generate descriptions and keyword tags        |
+| `lmstrix save`                                     | Write tested limits to LM Studio config files |
+| `lmstrix doctor`                                   | Check registry health                         |
+| `lmstrix about`                                    | Show registry statistics                      |
 
 The `--dry-run` flag on `lmstrix test` prints which models would be tested without connecting to LM Studio.
 
@@ -87,14 +91,14 @@ Run only mock-based tests: `pytest -m "not integration"`
 
 ### 2.3. Dependencies
 
--   `lmstudio-python`: Official LM Studio Python SDK.
--   `httpx`: Async HTTP client.
--   `pydantic`: Data validation and models.
--   `fire`: CLI framework.
--   `rich`: Terminal formatting.
--   `tenacity`: Retry logic.
--   `tiktoken`: Token counting.
--   `loguru`: Logging.
+- `lmstudio-python`: Official LM Studio Python SDK.
+- `httpx`: Async HTTP client.
+- `pydantic`: Data validation and models.
+- `fire`: CLI framework.
+- `rich`: Terminal formatting.
+- `tenacity`: Retry logic.
+- `tiktoken`: Token counting.
+- `loguru`: Logging.
 
 # Software Development Rules
 
@@ -174,7 +178,7 @@ Run only mock-based tests: `pytest -m "not integration"`
 - Use f-strings and structural pattern matching where appropriate
 - Write modern code with `pathlib`
 - ALWAYS add "verbose" mode loguru-based logging & debug-log
-- Use `uv add` 
+- Use `uv add`
 - Use `uv pip install` instead of `pip install`
 - Prefix Python CLI tools with `python -m` (e.g., `python -m pytest`)
 
@@ -250,7 +254,7 @@ When I say "/plan [requirement]", you must:
 - Assess complexity and dependencies
 - Identify potential challenges
 
-3. **RESEARCH** additional material: 
+3. **RESEARCH** additional material:
 
 - Repeatedly call the `perplexity_ask` and request up-to-date information or additional remote context
 - Repeatedly call the `context7` tool and request up-to-date software package documentation
@@ -268,12 +272,12 @@ When I say "/plan [requirement]", you must:
 5. **DELIVER** to `PLAN.md`:
 
 - Write a comprehensive, detailed plan with:
- - Project overview and objectives
- - Technical architecture decisions
- - Phase-by-phase breakdown
- - Specific implementation steps
- - Testing and validation criteria
- - Future considerations
+- Project overview and objectives
+- Technical architecture decisions
+- Phase-by-phase breakdown
+- Specific implementation steps
+- Testing and validation criteria
+- Future considerations
 - Simultaneously create/update `TODO.md` with the flat itemized `- [ ]` representation
 
 **Plan Optimization Techniques:**
@@ -287,26 +291,26 @@ When I say "/plan [requirement]", you must:
 ### 10.2. `/report` Command
 
 1. Read all `./TODO.md` and `./PLAN.md` files
-2. Analyze recent changes
-3. Document all changes in `./CHANGELOG.md`
-4. Remove completed items from `./TODO.md` and `./PLAN.md`
-5. Ensure `./PLAN.md` contains detailed, clear plans with specifics
-6. Ensure `./TODO.md` is a flat simplified itemized representation
+1. Analyze recent changes
+1. Document all changes in `./CHANGELOG.md`
+1. Remove completed items from `./TODO.md` and `./PLAN.md`
+1. Ensure `./PLAN.md` contains detailed, clear plans with specifics
+1. Ensure `./TODO.md` is a flat simplified itemized representation
 
 ### 10.3. `/work` Command
 
 1. Read all `./TODO.md` and `./PLAN.md` files and reflect
-2. Write down the immediate items in this iteration into `./WORK.md`
-3. Work on these items
-4. Think, contemplate, research, reflect, refine, revise
-5. Be careful, curious, vigilant, energetic
-6. Verify your changes and think aloud
-7. Consult, research, reflect
-8. Periodically remove completed items from `./WORK.md`
-9. Tick off completed items from `./TODO.md` and `./PLAN.md`
-10. Update `./WORK.md` with improvement tasks
-11. Execute `/report`
-12. Continue to the next item
+1. Write down the immediate items in this iteration into `./WORK.md`
+1. Work on these items
+1. Think, contemplate, research, reflect, refine, revise
+1. Be careful, curious, vigilant, energetic
+1. Verify your changes and think aloud
+1. Consult, research, reflect
+1. Periodically remove completed items from `./WORK.md`
+1. Tick off completed items from `./TODO.md` and `./PLAN.md`
+1. Update `./WORK.md` with improvement tasks
+1. Execute `/report`
+1. Continue to the next item
 
 ## 11. Additional Guidelines
 

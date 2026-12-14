@@ -220,9 +220,7 @@ class PromptResolver:
         # placeholders that were handled internally).
         resolved_set = set(resolved_placeholders)
         placeholders_resolved = [
-            p
-            for p in dict.fromkeys(all_placeholders)
-            if p not in remaining or p in resolved_set
+            p for p in dict.fromkeys(all_placeholders) if p not in remaining or p in resolved_set
         ]
 
         return ResolvedPrompt(

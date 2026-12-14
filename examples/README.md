@@ -5,28 +5,31 @@ This directory contains comprehensive examples demonstrating all features of the
 ## Prerequisites
 
 1. **LMStrix Installed**: Ensure you have installed LMStrix (`pip install lmstrix`)
-2. **LM Studio Running**: Most examples require LM Studio running with at least one model downloaded
-3. **Model Downloaded**: Download models in LM Studio (e.g., Llama, Mistral, Phi, Qwen)
+1. **LM Studio Running**: Most examples require LM Studio running with at least one model downloaded
+1. **Model Downloaded**: Download models in LM Studio (e.g., Llama, Mistral, Phi, Qwen)
 
 **Note**: Examples use "llama" as a placeholder model ID. Update this to match your downloaded models. Run `lmstrix list` to see available models.
 
 ## Quick Start
 
 Run all examples at once:
+
 ```bash
 bash run_all_examples.sh
 ```
 
 Or run individual examples as shown below.
 
----
+______________________________________________________________________
 
 ## CLI Examples (`cli/`)
 
 ### Core Workflow Examples
 
 #### `basic_workflow.sh`
+
 Complete end-to-end workflow demonstrating:
+
 - Model scanning with verbose output
 - Listing models with `--sort` and `--show` options
 - Context testing with new fixed strategy
@@ -38,7 +41,9 @@ bash cli/basic_workflow.sh
 ```
 
 #### `model_testing.sh`
+
 Advanced context testing features:
+
 - Fixed context testing strategy (30k, 40k, 60k, etc.)
 - `--threshold` parameter for safety limits
 - `--fast` mode for quick validation
@@ -51,7 +56,9 @@ bash cli/model_testing.sh
 ```
 
 #### `inference_examples.sh`
+
 Comprehensive inference scenarios:
+
 - Context control with `--in_ctx` and `--out_ctx`
 - Load without context specification (`--in_ctx 0`)
 - Model state detection and reuse
@@ -66,7 +73,9 @@ bash cli/inference_examples.sh
 ### New Feature Examples
 
 #### `context_control_examples.sh` *(NEW)*
+
 Deep dive into context management:
+
 - Understanding `--in_ctx` vs `--out_ctx`
 - Memory-conscious loading strategies
 - Context size performance impact
@@ -78,7 +87,9 @@ bash cli/context_control_examples.sh
 ```
 
 #### `model_state_demo.sh` *(NEW)*
+
 Model state detection and management:
+
 - How model reuse works
 - Performance comparison (load vs reuse)
 - Force reload scenarios
@@ -89,14 +100,16 @@ Model state detection and management:
 bash cli/model_state_demo.sh
 ```
 
----
+______________________________________________________________________
 
 ## Python API Examples (`python/`)
 
 ### Core API Usage
 
 #### `basic_usage.py`
+
 Fundamentals of the LMStrix Python API:
+
 - Initializing `LMStrix` client
 - Scanning and listing models
 - Basic inference with `out_ctx`
@@ -109,7 +122,9 @@ python3 python/basic_usage.py
 ```
 
 #### `advanced_testing.py`
+
 Context testing programmatically:
+
 - Fixed context testing strategy
 - Fast mode testing
 - Custom threshold limits
@@ -122,7 +137,9 @@ python3 python/advanced_testing.py
 ```
 
 #### `custom_inference.py`
+
 Advanced inference techniques:
+
 - Context control (`in_ctx` and `out_ctx`)
 - Temperature adjustment
 - TOML prompt template loading
@@ -135,7 +152,9 @@ python3 python/custom_inference.py
 ```
 
 #### `batch_processing.py`
+
 Working with multiple models:
+
 - Batch testing strategies
 - Model response comparison
 - Performance benchmarking
@@ -149,7 +168,9 @@ python3 python/batch_processing.py
 ### New Python Examples
 
 #### `prompt_templates_demo.py` *(NEW)*
+
 Advanced prompt template features:
+
 - Creating prompts programmatically
 - Nested placeholder resolution
 - Loading from TOML files
@@ -161,14 +182,16 @@ Advanced prompt template features:
 python3 python/prompt_templates_demo.py
 ```
 
----
+______________________________________________________________________
 
 ## Prompt Templates (`prompts/`)
 
 ### Main Template File
 
 #### `prompts.toml`
+
 Comprehensive prompt template examples:
+
 - Greetings (formal, casual, professional)
 - Templates with internal references
 - Code review and explanation prompts
@@ -185,46 +208,51 @@ Comprehensive prompt template examples:
 - `prompts/creative.toml` - Creative writing
 - `prompts/qa.toml` - Question answering
 
----
+______________________________________________________________________
 
 ## Data Files (`data/`)
 
 - `sample_context.txt` - Large text for context testing
 - `test_questions.json` - Sample Q&A scenarios
 
----
+______________________________________________________________________
 
 ## Key Features Demonstrated
 
 ### Context Management
+
 - **`--in_ctx`**: Control model loading context size
 - **`--out_ctx`**: Control maximum generation tokens
 - **Model reuse**: Automatic reuse of loaded models
 - **Force reload**: Refresh models with `--force-reload`
 
 ### Testing Enhancements
+
 - **Fixed contexts**: Tests at 30k, 40k, 60k, 80k, 100k, 120k
 - **Threshold safety**: Limit initial test size
 - **Fast mode**: Skip semantic verification
 - **Test resumption**: Continue interrupted tests
 
 ### Prompt Templates
+
 - **TOML loading**: Load prompts from `.toml` files
 - **Placeholders**: Dynamic value substitution
 - **Nested references**: Templates can reference other templates
 - **Batch resolution**: Process multiple prompts at once
 
 ### Performance Features
+
 - **Smart sorting**: Optimal model testing order
 - **Model state tracking**: Know when models are loaded
 - **Efficiency metrics**: Track tested vs declared ratios
 - **Batch operations**: Test or query multiple models
 
----
+______________________________________________________________________
 
 ## Running Examples
 
 ### Individual Examples
+
 ```bash
 # CLI examples
 bash cli/basic_workflow.sh
@@ -242,30 +270,32 @@ python3 python/prompt_templates_demo.py
 ```
 
 ### All Examples
+
 ```bash
 bash run_all_examples.sh
 ```
 
----
+______________________________________________________________________
 
 ## Tips for Success
 
 1. **Update Model IDs**: Change "llama" to match your downloaded models
-2. **Check Model List**: Run `lmstrix list` to see available models
-3. **Start Small**: Begin with `basic_workflow.sh` or `basic_usage.py`
-4. **Test First**: Run `lmstrix test` to find optimal context for your models
-5. **Use Verbose Mode**: Add `--verbose` for detailed output
-6. **Monitor Memory**: Larger contexts use more GPU/RAM
+1. **Check Model List**: Run `lmstrix list` to see available models
+1. **Start Small**: Begin with `basic_workflow.sh` or `basic_usage.py`
+1. **Test First**: Run `lmstrix test` to find optimal context for your models
+1. **Use Verbose Mode**: Add `--verbose` for detailed output
+1. **Monitor Memory**: Larger contexts use more GPU/RAM
 
----
+______________________________________________________________________
 
 ## Troubleshooting
 
 If examples fail:
+
 1. Ensure LM Studio is running
-2. Check you have models downloaded
-3. Update model IDs in scripts
-4. Verify LMStrix installation: `lmstrix --version`
-5. Check available models: `lmstrix list`
+1. Check you have models downloaded
+1. Update model IDs in scripts
+1. Verify LMStrix installation: `lmstrix --version`
+1. Check available models: `lmstrix list`
 
 For more help, see the main [LMStrix documentation](https://github.com/AdamAdli/lmstrix).

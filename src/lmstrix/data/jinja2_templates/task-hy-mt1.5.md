@@ -1,5 +1,4 @@
-
-In LMStudio I had configured `/Volumes/Falstaff4T/RomeoData2/lmstudio/models/mlx-community/HY-MT1.5-7B-8bit/chat_template.jinja` for the `hy-mt1.5-7b` model to be: 
+In LMStudio I had configured `/Volumes/Falstaff4T/RomeoData2/lmstudio/models/mlx-community/HY-MT1.5-7B-8bit/chat_template.jinja` for the `hy-mt1.5-7b` model to be:
 
 ```
 {#- HY-MT1.5 Chat Template with Structured Translation Support -#}
@@ -59,31 +58,31 @@ In LMStudio I had configured `/Volumes/Falstaff4T/RomeoData2/lmstudio/models/mlx
 {%- endfor -%}
 ```
 
-Based on the original file @hy-mt1.5-orig.jinja2 and on the advice from @hy-mt1.5.md 
+Based on the original file @hy-mt1.5-orig.jinja2 and on the advice from @hy-mt1.5.md
 
-When I send the message: 
+When I send the message:
 
 ```
 {"input": "pl", "output": "en", "vocab": {"typeface": "krój pisma", "font": "font"}, "context": "Some information before", "text": "FontLab 8 is an integrated font editor for Mac and Windows that helps you create fonts from start to finish, from a simple design to a complex project, and brings a spark of magic into type design. Try FontLab 8 for free for 10 days, and start making fonts today!"}
 ```
 
-The model responds: 
+The model responds:
 
 ```
 {"input": "FontLab 8", "output": "en", "vocab": {"typeface": "font style", "font": "font"}, "context": "Software and tools", "text": "FontLab 8 is an integrated font editor for Mac and Windows that helps you create fonts from start to finish, from a simple design to a complex project, and brings a spark of magic into type design. Try FontLab 8 for free for 10 days, and start making fonts today!"}
 ```
 
-which is NOT what I want. 
+which is NOT what I want.
 
---- 
+______________________________________________________________________
 
-I had reverted `/Volumes/Falstaff4T/RomeoData2/lmstudio/models/mlx-community/HY-MT1.5-7B-8bit/chat_template.jinja` to the original contents: 
+I had reverted `/Volumes/Falstaff4T/RomeoData2/lmstudio/models/mlx-community/HY-MT1.5-7B-8bit/chat_template.jinja` to the original contents:
 
 ```
 {% set ns = namespace(has_head=true) %}{% set loop_messages = messages %}{% for message in loop_messages %}{% set content = message['content'] %}{% if loop.index0 == 0 %}{% if content == '' %}{% set ns.has_head = false %}{% elif message['role'] == 'system' %}{% set content = '<|startoftext|>' + content + '<|extra_4|>' %}{% endif %}{% endif %}{% if message['role'] == 'user' %}{% if loop.index0 == 1 and ns.has_head %}{% set content = content + '<|extra_0|>' %}{% else %}{% set content = '<|startoftext|>' + content + '<|extra_0|>' %}{% endif %}{% elif message['role'] == 'assistant' %}{% set content = content + '<|eos|>' %}{% endif %}{{ content }}{% endfor %}
 ```
 
-and if I ask the model: 
+and if I ask the model:
 
 ```
 参考下面的翻译：
@@ -95,19 +94,19 @@ font 翻译成 czcionka
 FontLab 8 is an integrated font editor for Mac and Windows that helps you create fonts from start to finish, from a simple design to a complex project, and brings a spark of magic into type design. Try FontLab 8 for free for 10 days, and start making fonts today!
 ```
 
-The model responds: 
+The model responds:
 
 ```
 FontLab 8 jest zintegrowanym narzędziem do edycji czcionek dla systemów Mac i Windows, które pomaga tworzyć czcionki od początku do końca – zarówno w przypadku prostych projektów, jak i złożonych rozwiązań – a dodaje magii do procesu projektowania typografii. Spróbuj FontLab 8 za darmo przez 10 dni i zacznij tworzyć czcionki już dziś!
 ```
 
-Which is correct. 
+Which is correct.
 
----
+______________________________________________________________________
 
 You can load the model with `lms unload -a; lms load hy-mt1.5-7b`
 
-Then run inference with the equivalent of: 
+Then run inference with the equivalent of:
 
 ```
 curl http://localhost:1234/api/v1/chat \
@@ -129,9 +128,8 @@ I want to supply to LMStudio a STRING prompt that’s formatted LIKE A JSON and 
 project, and brings a spark of magic into type design. Try FontLab 8 for free for 10 days, and start making fonts today!"}
 ```
 
-where `vocab` and `context` and `input` are optional. Only `output` and `text` are mandatory. 
+where `vocab` and `context` and `input` are optional. Only `output` and `text` are mandatory.
 
-The Jinja template must transform that into the 'Chinese prompt' format. You must encapsulate all logic inside the Jinja template. 
+The Jinja template must transform that into the 'Chinese prompt' format. You must encapsulate all logic inside the Jinja template.
 
-Write a small tool that will help you iterate to resolve this perfectly. 
-
+Write a small tool that will help you iterate to resolve this perfectly.

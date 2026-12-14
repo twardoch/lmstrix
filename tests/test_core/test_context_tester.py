@@ -115,6 +115,4 @@ class TestContextTester:
 
             # Both models should have been tested and marked completed.
             assert len(updated) == 2
-            assert all(
-                m.context_test_status == ContextTestStatus.COMPLETED for m in updated
-            )
+            assert all(m.context_test_status == ContextTestStatus.COMPLETED for m in updated)

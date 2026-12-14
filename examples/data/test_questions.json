@@ -1,20 +1,20 @@
 [
-  {
-    "id": "qa_1",
-    "question": "What is the primary purpose of the sample_context.txt file?",
-    "context_source": "sample_context.txt"
-  },
-  {
-    "id": "qa_2",
-    "question": "According to the context, why is text repetition important for testing?",
-    "context_source": "sample_context.txt"
-  },
-  {
-    "id": "general_1",
-    "question": "What is the speed of light?"
-  },
-  {
-    "id": "general_2",
-    "question": "Who wrote the novel 'Pride and Prejudice'?"
-  }
+	{
+		"id": "qa_1",
+		"question": "What is the primary purpose of the sample_context.txt file?",
+		"context_source": "sample_context.txt"
+	},
+	{
+		"id": "qa_2",
+		"question": "According to the context, why is text repetition important for testing?",
+		"context_source": "sample_context.txt"
+	},
+	{
+		"id": "general_1",
+		"question": "What is the speed of light?"
+	},
+	{
+		"id": "general_2",
+		"question": "Who wrote the novel 'Pride and Prejudice'?"
+	}
 ]

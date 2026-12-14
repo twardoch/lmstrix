@@ -1,18 +1,14 @@
 # this_file: src_docs/mkdocs.yml
-
 site_name: LMStrix Documentation
 site_description: Professional Python toolkit for LM Studio - Adaptive Context Optimization and Smart Model Management
 site_author: LMStrix Team
 site_url: https://twardoch.github.io/lmstrix
-
 # Repository
 repo_name: twardoch/lmstrix
 repo_url: https://github.com/twardoch/lmstrix
 edit_uri: edit/main/src_docs/md/
-
 # Copyright
 copyright: Copyright &copy; 2024–2026 Adam Twardoch
-
 # Configuration
 theme:
   name: material
@@ -78,7 +74,6 @@ theme:
   icon:
     logo: material/lightning-bolt
     repo: fontawesome/brands/github
-
 # Plugins
 plugins:
   - search:
@@ -107,7 +102,6 @@ plugins:
   - git-revision-date-localized:
       enable_creation_date: true
       type: timeago
-
 # Customization
 extra:
   social:
@@ -117,7 +111,6 @@ extra:
       link: https://pypi.org/project/lmstrix/
   version:
     provider: mike
-
 # Extensions
 markdown_extensions:
   - abbr
@@ -168,39 +161,34 @@ markdown_extensions:
   - pymdownx.tasklist:
       custom_checkbox: true
   - pymdownx.tilde
-
 # Page tree
 nav:
   - Home: index.md
   - Getting Started:
-    - Installation: installation.md
-    - Quick Start: quickstart.md
-    - Configuration: configuration.md
+      - Installation: installation.md
+      - Quick Start: quickstart.md
+      - Configuration: configuration.md
   - User Guide:
-    - CLI Interface: cli-interface.md
-    - Python API: python-api.md
-    - Context Testing: context-testing.md
+      - CLI Interface: cli-interface.md
+      - Python API: python-api.md
+      - Context Testing: context-testing.md
   - Advanced Topics:
-    - Model Management: model-management.md
-    - Model Registry Schema: model-registry-schema.md
-    - Prompt Templating: prompt-templating.md
-    - Performance & Optimization: performance.md
+      - Model Management: model-management.md
+      - Model Registry Schema: model-registry-schema.md
+      - Prompt Templating: prompt-templating.md
+      - Performance & Optimization: performance.md
   - Reference:
-    - Troubleshooting: troubleshooting.md
-    - API Reference: api-reference.md
-
+      - Troubleshooting: troubleshooting.md
+      - API Reference: api-reference.md
 # Build directory
 site_dir: ../docs
-
 # Watch directories
 watch:
   - md/
   - ../src/lmstrix/
-
 # Extra CSS and JavaScript
 extra_css:
   - stylesheets/extra.css
-
 extra_javascript:
   - javascripts/mathjax.js
   - https://polyfill.io/v3/polyfill.min.js?features=es6

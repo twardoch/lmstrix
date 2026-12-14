@@ -22,17 +22,20 @@ This directory contains GitHub workflow configurations and templates for the LMS
 ### `docs.yml` - Main Documentation Workflow
 
 **Triggers:**
+
 - Push to `main` or `develop` branches (paths: `src_docs/**`, `src/lmstrix/**`)
 - Pull requests to `main` (same paths)
 - Manual workflow dispatch
 
 **Jobs:**
+
 1. **Build** - Builds MkDocs documentation from `src_docs/`
-2. **Deploy** - Deploys to GitHub Pages (main branch only)
-3. **Quality Check** - Validates links and structure
-4. **Performance** - Tests build performance
+1. **Deploy** - Deploys to GitHub Pages (main branch only)
+1. **Quality Check** - Validates links and structure
+1. **Performance** - Tests build performance
 
 **Key Features:**
+
 - ✅ Full MkDocs Material theme support
 - ✅ Git revision date plugin for last modified dates
 - ✅ Minification for optimized loading
@@ -44,14 +47,17 @@ This directory contains GitHub workflow configurations and templates for the LMS
 ### `docs-preview.yml` - Documentation Preview
 
 **Triggers:**
+
 - Pull requests to `main` (paths: `src_docs/**`, `src/lmstrix/**`)
 
 **Jobs:**
+
 1. **Preview** - Builds documentation and creates preview artifact
-2. **Accessibility Check** - Basic accessibility validation
-3. **Mobile Preview** - Mobile responsiveness checks
+1. **Accessibility Check** - Basic accessibility validation
+1. **Mobile Preview** - Mobile responsiveness checks
 
 **Key Features:**
+
 - 🔍 PR comment with preview summary
 - 📦 Downloadable preview artifact
 - ♿ Accessibility validation
@@ -63,8 +69,8 @@ This directory contains GitHub workflow configurations and templates for the LMS
 ### 1. Enable GitHub Pages
 
 1. Go to your repository **Settings** → **Pages**
-2. Set **Source** to "GitHub Actions"
-3. The documentation will be available at: `https://[username].github.io/[repository]/`
+1. Set **Source** to "GitHub Actions"
+1. The documentation will be available at: `https://[username].github.io/[repository]/`
 
 ### 2. Configure Repository Permissions
 
@@ -78,36 +84,37 @@ Ensure the following permissions in **Settings** → **Actions** → **General**
 For production repositories, consider setting up branch protection:
 
 1. **Settings** → **Branches** → **Add rule**
-2. Branch pattern: `main`
-3. ✅ **Require status checks to pass**
-4. ✅ **Require branches to be up to date**
-5. Select: `build`, `quality-check`, `preview`
+1. Branch pattern: `main`
+1. ✅ **Require status checks to pass**
+1. ✅ **Require branches to be up to date**
+1. Select: `build`, `quality-check`, `preview`
 
 ## 📚 Documentation Workflow
 
 ### For Contributors
 
 1. **Make Changes**: Edit files in `src_docs/md/`
-2. **Test Locally**: 
+1. **Test Locally**:
    ```bash
    cd src_docs
    mkdocs serve
    ```
-3. **Create PR**: Push changes and create pull request
-4. **Review Preview**: Check the PR comment for preview link
-5. **Address Feedback**: Fix any issues found by quality checks
+1. **Create PR**: Push changes and create pull request
+1. **Review Preview**: Check the PR comment for preview link
+1. **Address Feedback**: Fix any issues found by quality checks
 
 ### For Maintainers
 
 1. **Review PR**: Check preview and quality check results
-2. **Merge**: Merge to main triggers automatic deployment
-3. **Verify**: Check deployed documentation at GitHub Pages URL
+1. **Merge**: Merge to main triggers automatic deployment
+1. **Verify**: Check deployed documentation at GitHub Pages URL
 
 ## 🔧 Customization
 
 ### Workflow Customization
 
 **Add new quality checks** in `docs.yml`:
+
 ```yaml
 - name: Custom Check
   run: |
@@ -116,6 +123,7 @@ For production repositories, consider setting up branch protection:
 ```
 
 **Modify build dependencies** in both workflows:
+
 ```yaml
 - name: Install dependencies
   run: |
@@ -124,6 +132,7 @@ For production repositories, consider setting up branch protection:
 ```
 
 **Change trigger paths**:
+
 ```yaml
 on:
   push:
@@ -147,21 +156,25 @@ on:
 ### Common Issues
 
 **Build Fails**:
+
 - Check MkDocs configuration syntax
 - Verify all referenced files exist
 - Review workflow logs for specific errors
 
 **Pages Not Deploying**:
+
 - Ensure GitHub Pages is enabled
 - Check workflow permissions
 - Verify `docs/` directory contains built files
 
 **Quality Checks Fail**:
+
 - Fix broken internal links
 - Ensure all required files exist
 - Check navigation structure in `mkdocs.yml`
 
 **Preview Not Available**:
+
 - Check if workflow completed successfully
 - Download artifact manually from workflow run
 - Verify PR targets the correct branch
@@ -185,13 +198,14 @@ grep -r "\]\(" md/ | grep -v "http"
 If you encounter issues with these workflows:
 
 1. Check the [GitHub Actions documentation](https://docs.github.com/en/actions)
-2. Review workflow run logs for specific errors
-3. Create an issue using the documentation template
-4. Check MkDocs and Material theme documentation
+1. Review workflow run logs for specific errors
+1. Create an issue using the documentation template
+1. Check MkDocs and Material theme documentation
 
 ## 🔄 Workflow Updates
 
 This workflow configuration is designed to be:
+
 - **Maintainable**: Clear structure and documentation
 - **Reliable**: Multiple quality checks and validations
 - **Efficient**: Caching and optimized builds
@@ -199,7 +213,8 @@ This workflow configuration is designed to be:
 - **User-friendly**: Clear preview and feedback
 
 When updating workflows, please:
+
 1. Test changes on a feature branch first
-2. Update this README with any new features
-3. Maintain backward compatibility when possible
-4. Document any breaking changes
+1. Update this README with any new features
+1. Maintain backward compatibility when possible
+1. Document any breaking changes
